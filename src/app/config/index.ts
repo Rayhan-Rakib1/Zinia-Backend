@@ -1,11 +1,28 @@
 import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.join(process.cwd(), '.env') });
+    // console.log(process.env.DATABASE_URL);
+
+
+const normalizeDatabaseUrl = () => {
+  const configuredUrl =
+    process.env.DATABASE_URL?.trim() ||
+    process.env.MONGODB_URI?.trim();
+
+  if (!configuredUrl) {
+    return undefined;
+  }
+
+  return configuredUrl
+    .replace(/^DATABASE_URL=/i, '')
+    .replace(/^MONGODB_URI=/i, '')
+    .trim();
+};
 
 export default {
   port: process.env.PORT || 5000,
   node_env: process.env.NODE_ENV || 'development',
-  database_url: process.env.DATABASE_URL,
+  database_url: normalizeDatabaseUrl(),
   jwt_access_secret: process.env.JWT_ACCESS_SECRET,
   jwt_access_expires: process.env.JWT_ACCESS_EXPIRES || '1d',
   email_pass: process.env.EMAIL_PASS,

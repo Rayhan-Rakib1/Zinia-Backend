@@ -8,6 +8,10 @@ import bcrypt from 'bcrypt';
 
 const loginAdmin = async (payload: TAdminDto) => {
   const { email, password } = payload;
+
+// console.log("Admin found:", !!admin);
+// console.log("Collection:", AdminModel.collection.name);
+// console.log("Password exists:", !!admin?.password);
   const admin = await AdminModel.findOne({ email }).select('+password');
   if (!admin) {
     throw new Error('Invalid email or password');
